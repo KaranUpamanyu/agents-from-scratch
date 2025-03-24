@@ -10,7 +10,13 @@ const weatherTool = {
   parameters: z.object({}),
 }
 
-const tools: any[] = [weatherTool]
+const dadJokeTool = {
+  name: 'get_dad_joke_tool',
+  description: 'returns a single dad joke using the icanhazdadjoke.com API',
+  parameters: z.object({}),
+}
+
+const tools: any[] = [weatherTool, dadJokeTool]
 
 export const runAgent = async ({ userMessage }: { userMessage: string }) => {
   const loader = showLoader('thinking...')

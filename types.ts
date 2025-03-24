@@ -8,3 +8,9 @@ export type AIMessage =
 export interface ToolFn<A = any, T = any> {
   (input: { userMessage: string; toolArgs: A }): Promise<T>
 }
+
+export type DadJokeResponse = {
+  id: string
+  joke: string
+  status: number
+}
