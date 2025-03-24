@@ -1,14 +1,15 @@
+import { zodFunction } from 'openai/helpers/zod'
 import type { AIMessage } from '../types'
 import { openai } from './ai'
 
-export const runLLM = async (messages: AIMessage[]) => {
+export const runLLM = async (messages: AIMessage[], tools: any[]) => {
+  const formattedTools = tools.map(zodFunction)
   const response = await openai.chat.completions.create({
-    model: 'deepseek/deepseek-chat:free',
-    // model: 'deepseek/deepseek-r1:free',
-    // model: 'gpt-4o-mini',
+    model: 'gpt-4o-mini',
     temperature: 0.1,
     messages,
+    tools: formattedTools,
   })
 
-  return response.choices[0].message.content
+  return response.choices[0].message
 }
