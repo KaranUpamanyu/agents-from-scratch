@@ -48,7 +48,7 @@ export const saveToolResponse = async (
   toolCallId: string,
   toolResponse: string
 ) => {
-  addMessages([
+  await addMessages([
     {
       role: 'tool',
       content: toolResponse,
