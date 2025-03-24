@@ -3,16 +3,11 @@ import { runLLM } from './llm'
 import { addMessages, getMessages, saveToolResponse } from './memory'
 import { logMessage, showLoader } from './ui'
 import { runTool } from './toolRunner'
+import { dadJokeTool } from './tools/dadJokes'
 
 const weatherTool = {
   name: 'current_weather_tool',
   description: 'returns the current weather as a string',
-  parameters: z.object({}),
-}
-
-const dadJokeTool = {
-  name: 'get_dad_joke_tool',
-  description: 'returns a single dad joke using the icanhazdadjoke.com API',
   parameters: z.object({}),
 }
 
