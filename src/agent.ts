@@ -1,18 +1,8 @@
-import { z } from 'zod'
 import { runLLM } from './llm'
 import { addMessages, getMessages, saveToolResponse } from './memory'
 import { logMessage, showLoader } from './ui'
 import { runTool } from './toolRunner'
-import { dadJokeTool } from './tools/dadJokes'
-import { redditTool } from './tools/reddit'
-
-const weatherTool = {
-  name: 'current_weather_tool',
-  description: 'returns the current weather as a string',
-  parameters: z.object({}),
-}
-
-const tools: any[] = [weatherTool, dadJokeTool, redditTool]
+import { tools } from './tools'
 
 export const runAgent = async ({ userMessage }: { userMessage: string }) => {
   const loader = showLoader('thinking...')
