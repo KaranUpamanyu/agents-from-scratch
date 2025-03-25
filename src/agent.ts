@@ -4,6 +4,7 @@ import { addMessages, getMessages, saveToolResponse } from './memory'
 import { logMessage, showLoader } from './ui'
 import { runTool } from './toolRunner'
 import { dadJokeTool } from './tools/dadJokes'
+import { redditTool } from './tools/reddit'
 
 const weatherTool = {
   name: 'current_weather_tool',
@@ -11,7 +12,7 @@ const weatherTool = {
   parameters: z.object({}),
 }
 
-const tools: any[] = [weatherTool, dadJokeTool]
+const tools: any[] = [weatherTool, dadJokeTool, redditTool]
 
 export const runAgent = async ({ userMessage }: { userMessage: string }) => {
   const loader = showLoader('thinking...')

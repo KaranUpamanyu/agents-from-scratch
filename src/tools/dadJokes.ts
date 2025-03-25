@@ -8,6 +8,7 @@ export const dadJokeTool = {
 }
 
 type Args = z.infer<typeof dadJokeTool.parameters>
+
 export const getDadJoke: ToolFn<Args, string> = async () => {
   const res = await fetch('https://icanhazdadjoke.com/', {
     headers: { Accept: 'application/json' },
