@@ -21,10 +21,10 @@ export const generateImage: ToolFn<Args, string> = async ({
   userMessage,
 }) => {
   const res = await openai.images.generate({
-    model: 'dall-e-3',
+    model: 'dall-e-2',
     prompt: `${toolArgs.prompt}. The user's original message is: ${userMessage}`,
     n: 1,
-    size: '1024x1024',
+    size: '256x256',
   })
 
   return res.data[0].url!
